@@ -1,0 +1,10 @@
+global:
+  # Nâng chu kỳ scrape & evaluation từ 1s lên 15s để tránh quá tải CPU/RAM
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'backend-app'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['backend:8080']
